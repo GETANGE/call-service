@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { getSocket } from "../configs/socket.config";
+import { getSocket } from "../config/socket.config";
 import prisma from "../configs/prisma.client";
 
 /**

@@ -5,14 +5,14 @@ import morgan from "morgan";
 import dotenv from "dotenv";
 import { createServer } from "http";
 
-import { initSocket, pubClient, subClient } from "./configs/socket.config";
+import { initSocket, pubClient, subClient } from "./config/socket.config";
 import {
   metricsMiddleware,
   instrumentSocket,
   initializeMetricsChecks,
-} from "./configs/metrics";
+} from "./config/metrics";
 import callRouter from "./routes/call.route";
-import { shutdownAll } from "./configs/prisma.client";
+import { shutdownAll } from "./config/prisma.client";
 
 dotenv.config();
 

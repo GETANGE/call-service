@@ -3,7 +3,7 @@ import { Server as IOServer, Socket } from "socket.io";
 import { createAdapter } from "socket.io-redis";
 import Redis from "ioredis";
 import jwt from "jsonwebtoken";
-import { getIceServersForClient } from "./turn.config";
+import { getIceServersForClient } from "../configs/turn.config";
 
 let io: IOServer | null = null;
 
