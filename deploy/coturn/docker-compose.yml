@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  coturn:
+    image: instrumentisto/coturn:latest
+    container_name: coturn
+    restart: unless-stopped
+    ports:
+      - "3478:3478/udp"          # STUN/TURN (UDP)
+      - "3478:3478/tcp"          # TURN (TCP)
+      - "5349:5349/tcp"          # TURN over TLS (optional)
+      - "49152-65535:49152-65535/udp" # Relay port range for media (adjust as needed)
+    volumes:
+      # Mount a turnserver.conf into the container (see calls/deploy/coturn/turnserver.conf)
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+      # Optional: mount a directory with certs if you enable TLS (5349)
+      # - ./certs:/etc/coturn/certs:ro
+      # Optional: persist logs (if enabled in config)
+      # - ./logs:/var/log/coturn
+    environment:
+      # Timezone for logs
+      - TZ=UTC
+      # Note: put a strong secret in your environment and reference it in your turnserver.conf
+      # e.g. TURN_SECRET=your-strong-secret
+      # This compose file does not automatically inject the secret into the config file.
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+
+# Notes:
+# - Replace ./turnserver.conf with your own configuration file (see deploy/coturn/turnserver.conf example).
+# - Make sure to set a strong shared secret (static-auth-secret) in the turnserver.conf when using TURN REST credentials.
+# - If the host is behind NAT, configure `external-ip` inside turnserver.conf (can be public,private).
+# - Ensure the relay UDP port range (49152-65535 above) is allowed through your firewall / cloud security group.
+# - For production, consider using a smaller relay port range (e.g., 49152-53247) to reduce firewall surface.

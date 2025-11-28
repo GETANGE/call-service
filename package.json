@@ -1,0 +1,45 @@
+{
+  "name": "calls",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun run index.ts",
+    "watch": "bun --watch run index.ts",
+    "hot": "bun --hot run index.ts",
+    "prisma": "prisma",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "postinstall": "prisma generate",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/morgan": "^1.9.10",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "ioredis": "^5.8.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "prom-client": "^14.1.0",
+    "socket.io": "^4.8.1",
+    "socket.io-redis": "^6.1.1",
+    "zod": "^3.22.0"
+  },
+  "optionalDependencies": {
+    "mediasoup": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/socket.io": "^3.0.2",
+    "prisma": "^7.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^0.34.0",
+    "node-mocks-http": "^1.11.0"
+  }
+}

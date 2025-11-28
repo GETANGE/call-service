@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Connection URL removed from schema for Prisma v7.
+  // Configure the database connection at runtime when constructing PrismaClient,
+  // or provide configuration via prisma.config.ts as described in Prisma v7 docs.
+  // Ensure you set DATABASE_URL in your environment for local development.
+}
+
+model CallLog {
+  id              Int      @id @default(autoincrement())
+  createdAt       DateTime @default(now()) @map("created_at")
+  fromUser        String?  @map("from_user")
+  toUser          String?  @map("to_user")
+  durationSeconds Int?     @map("duration_seconds")
+
+  @@map("call_logs")
+}
